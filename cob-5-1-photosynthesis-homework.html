@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoB 5.1 Photosynthesis Homework</title>
+<style>
+  :root {
+    --bg: #f6f8f4;
+    --card: #ffffff;
+    --ink: #1f2a1f;
+    --muted: #5b675b;
+    --accent: #2f7d32;
+    --accent-soft: #e4f1e4;
+    --border: #d6ded5;
+    --good: #2f7d32;
+    --bad: #b3261e;
+    --bad-soft: #fbe9e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141a14;
+      --card: #1d251d;
+      --ink: #e6ede5;
+      --muted: #a3b0a2;
+      --accent: #7cc47f;
+      --accent-soft: #24352500;
+      --border: #334033;
+      --good: #7cc47f;
+      --bad: #f2948a;
+      --bad-soft: #3a1f1c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { border-bottom: 3px solid var(--accent); padding-bottom: 12px; margin-bottom: 24px; }
+  header p { margin: 4px 0; color: var(--muted); }
+  h1 { margin: 0 0 4px; font-size: 1.8rem; }
+  h2 { font-size: 1.25rem; margin: 0 0 12px; color: var(--accent); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .info label { display: block; font-weight: 600; margin-bottom: 4px; }
+  input[type=text], textarea, select {
+    width: 100%;
+    padding: 8px 10px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  textarea { min-height: 90px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+  .q { margin-bottom: 22px; }
+  .q:last-child { margin-bottom: 0; }
+  .q p.stem { font-weight: 600; margin: 0 0 8px; }
+  .opts label {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .opts label:hover { background: var(--bg); }
+  .fb { margin-top: 6px; font-size: 0.95rem; font-weight: 600; }
+  .fb.good { color: var(--good); }
+  .fb.bad { color: var(--bad); }
+  .equation {
+    font-family: "Cambria Math", Georgia, serif;
+    font-size: 1.15rem;
+    text-align: center;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0 16px;
+  }
+  table.match { width: 100%; border-collapse: collapse; }
+  table.match td { padding: 6px 4px; vertical-align: middle; border-bottom: 1px solid var(--border); }
+  table.match td:first-child { width: 42%; font-weight: 600; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    margin: 4px 8px 4px 0;
+  }
+  .primary { background: var(--accent); color: #fff; }
+  .secondary { background: transparent; color: var(--accent); }
+  #score { font-weight: 700; margin-top: 10px; }
+  a { color: var(--accent); }
+  footer { text-align: center; color: var(--muted); font-size: 0.95rem; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>CoB 5.1 Photosynthesis Homework</h1>
+    <p><strong>Concepts of Biology</strong> &mdash; Section 5.1: Overview of Photosynthesis</p>
+    <p>Questions? Email Mr. Hussey: <a href="mailto:jhussey@bmhs.us?subject=Question%20about%20CoB%205.1%20Photosynthesis%20Homework">jhussey@bmhs.us</a></p>
+  </header>
+
+  <section class="info">
+    <h2>Student Information</h2>
+    <div class="row">
+      <div><label for="name">Name</label><input type="text" id="name" autocomplete="name"></div>
+      <div><label for="period">Class Period</label><input type="text" id="period"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Learning Objectives</h2>
+    <ul>
+      <li>Summarize the process of photosynthesis.</li>
+      <li>Explain the relevance of photosynthesis to other living things.</li>
+      <li>Identify the reactants and products of photosynthesis.</li>
+      <li>Describe the main structures involved in photosynthesis.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Part A: Vocabulary Matching</h2>
+    <p>Choose the term that matches each definition.</p>
+    <table class="match" id="matchTable"></table>
+  </section>
+
+  <section>
+    <h2>Part B: Multiple Choice</h2>
+    <div id="mcq"></div>
+  </section>
+
+  <section>
+    <h2>Part C: The Equation</h2>
+    <p>Fill in the balanced chemical equation for photosynthesis.</p>
+    <div class="equation">
+      6 <select id="eq1" style="width:auto"></select> + 6 <select id="eq2" style="width:auto"></select>
+      &nbsp;&rarr;<sup>light</sup>&nbsp;
+      <select id="eq3" style="width:auto"></select> + 6 <select id="eq4" style="width:auto"></select>
+    </div>
+    <div class="fb" id="eqfb"></div>
+  </section>
+
+  <section>
+    <h2>Part D: Short Answer</h2>
+    <p>Answer in complete sentences.</p>
+    <div class="q">
+      <p class="stem">1. Explain why photosynthesis is important to heterotrophs, including humans, even though they cannot perform it themselves.</p>
+      <textarea id="sa1"></textarea>
+    </div>
+    <div class="q">
+      <p class="stem">2. Compare the light-dependent reactions and the Calvin cycle. Where does each take place, and what does each produce?</p>
+      <textarea id="sa2"></textarea>
+    </div>
+    <div class="q">
+      <p class="stem">3. Trace the path of a carbon atom from carbon dioxide in the air to a sugar molecule in a leaf. Name the structures it passes through.</p>
+      <textarea id="sa3"></textarea>
+    </div>
+    <div class="q">
+      <p class="stem">4. On a hot, dry day, a plant closes its stomata to save water. Predict how this affects the rate of photosynthesis and explain why.</p>
+      <textarea id="sa4"></textarea>
+    </div>
+  </section>
+
+  <section>
+    <h2>Check &amp; Submit</h2>
+    <p>Check your matching, multiple choice, and equation answers first. Short answers are graded by your teacher.</p>
+    <button class="secondary" onclick="checkAll()">Check My Answers</button>
+    <button class="primary" onclick="emailAnswers()">Email My Answers</button>
+    <div id="score"></div>
+    <p style="font-size:0.95rem;color:var(--muted)">&ldquo;Email My Answers&rdquo; opens your email app with your answers filled in, addressed to <a href="mailto:jhussey@bmhs.us">jhussey@bmhs.us</a>. Review it, then press Send.</p>
+  </section>
+
+  <footer>
+    Contact: <a href="mailto:jhussey@bmhs.us">jhussey@bmhs.us</a>
+  </footer>
+</main>
+
+<script>
+const matching = [
+  { def: "An organism that makes its own food from inorganic materials", ans: "Autotroph" },
+  { def: "An organism that must eat other organisms for food", ans: "Heterotroph" },
+  { def: "Organelle where photosynthesis takes place", ans: "Chloroplast" },
+  { def: "Green pigment that absorbs light energy", ans: "Chlorophyll" },
+  { def: "Disc-shaped membrane sac inside a chloroplast", ans: "Thylakoid" },
+  { def: "A stack of thylakoids", ans: "Granum" },
+  { def: "Fluid-filled space surrounding the thylakoids", ans: "Stroma" },
+  { def: "Small openings on a leaf for gas exchange", ans: "Stomata" },
+  { def: "Middle layer of leaf tissue where most chloroplasts are found", ans: "Mesophyll" }
+];
+const terms = matching.map(m => m.ans).sort();
+
+const mcq = [
+  { q: "Which of the following is a product of photosynthesis?",
+    o: ["Carbon dioxide", "Water", "Oxygen", "Light"], a: 2 },
+  { q: "Where do the light-dependent reactions occur?",
+    o: ["Stroma", "Thylakoid membrane", "Mitochondria", "Cell wall"], a: 1 },
+  { q: "Where does the Calvin cycle take place?",
+    o: ["Stroma", "Thylakoid membrane", "Nucleus", "Stomata"], a: 0 },
+  { q: "What energy-carrying molecules made in the light-dependent reactions power the Calvin cycle?",
+    o: ["Glucose and oxygen", "ATP and NADPH", "CO₂ and H₂O", "DNA and RNA"], a: 1 },
+  { q: "The oxygen released during photosynthesis comes from which molecule?",
+    o: ["Carbon dioxide", "Glucose", "Water", "Chlorophyll"], a: 2 },
+  { q: "Which group of organisms is NOT a photoautotroph?",
+    o: ["Plants", "Algae", "Cyanobacteria", "Fungi"], a: 3 },
+  { q: "Carbon dioxide enters a leaf mainly through the:",
+    o: ["Roots", "Stomata", "Thylakoids", "Xylem"], a: 1 },
+  { q: "Photosynthesis converts light energy into what form of energy?",
+    o: ["Chemical energy stored in sugar", "Heat energy", "Kinetic energy", "Electrical energy only"], a: 0 }
+];
+
+const eqOpts = ["choose…", "CO₂", "H₂O", "O₂", "C₆H₁₂O₆", "N₂"];
+const eqAns = { eq1: "CO₂", eq2: "H₂O", eq3: "C₆H₁₂O₆", eq4: "O₂" };
+
+// Build matching
+const mt = document.getElementById("matchTable");
+matching.forEach((m, i) => {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td>${i + 1}. ${m.def}</td><td><select id="m${i}"><option value="">choose…</option>${terms.map(t => `<option>${t}</option>`).join("")}</select><div class="fb" id="mfb${i}"></div></td>`;
+  mt.appendChild(tr);
+});
+
+// Build MCQ
+const mc = document.getElementById("mcq");
+mcq.forEach((item, i) => {
+  const d = document.createElement("div");
+  d.className = "q";
+  d.innerHTML = `<p class="stem">${i + 1}. ${item.q}</p><div class="opts">${item.o.map((o, j) =>
+    `<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65 + j)}. ${o}</label>`).join("")}</div><div class="fb" id="qfb${i}"></div>`;
+  mc.appendChild(d);
+});
+
+// Build equation selects
+Object.keys(eqAns).forEach(id => {
+  document.getElementById(id).innerHTML = eqOpts.map((o, i) => `<option value="${i ? o : ""}">${o}</option>`).join("");
+});
+
+function setFb(el, ok) {
+  el.className = "fb " + (ok ? "good" : "bad");
+  el.textContent = ok ? "Correct" : "Try again";
+}
+
+function checkAll() {
+  let right = 0, total = 0;
+  matching.forEach((m, i) => {
+    total++;
+    const ok = document.getElementById("m" + i).value === m.ans;
+    if (ok) right++;
+    setFb(document.getElementById("mfb" + i), ok);
+  });
+  mcq.forEach((item, i) => {
+    total++;
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const ok = sel && Number(sel.value) === item.a;
+    if (ok) right++;
+    setFb(document.getElementById("qfb" + i), ok);
+  });
+  let eqOk = true;
+  Object.keys(eqAns).forEach(id => { total++; if (document.getElementById(id).value === eqAns[id]) right++; else eqOk = false; });
+  setFb(document.getElementById("eqfb"), eqOk);
+  document.getElementById("score").textContent = `Score: ${right} / ${total} (Parts A–C)`;
+  return { right, total };
+}
+
+function emailAnswers() {
+  const name = document.getElementById("name").value.trim() || "(no name)";
+  const period = document.getElementById("period").value.trim() || "(no period)";
+  const { right, total } = checkAll();
+  let body = `Name: ${name}\nPeriod: ${period}\nAuto-graded score (Parts A-C): ${right}/${total}\n\n`;
+  body += "PART A - MATCHING\n";
+  matching.forEach((m, i) => { body += `${i + 1}. ${document.getElementById("m" + i).value || "-"}\n`; });
+  body += "\nPART B - MULTIPLE CHOICE\n";
+  mcq.forEach((item, i) => {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    body += `${i + 1}. ${sel ? String.fromCharCode(65 + Number(sel.value)) : "-"}\n`;
+  });
+  body += "\nPART C - EQUATION\n6 " + ["eq1", "eq2", "eq3", "eq4"].map(id => document.getElementById(id).value || "?")
+    .reduce((s, v, i) => s + (i === 1 ? " + 6 " : i === 2 ? " -> " : i === 3 ? " + 6 " : "") + v, "") + "\n";
+  body += "\nPART D - SHORT ANSWER\n";
+  for (let i = 1; i <= 4; i++) body += `${i}. ${document.getElementById("sa" + i).value.trim() || "-"}\n\n`;
+  const subject = `CoB 5.1 Photosynthesis Homework - ${name} - Period ${period}`;
+  window.location.href = `mailto:jhussey@bmhs.us?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+</script>
+</body>
+</html>
